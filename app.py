@@ -37,7 +37,8 @@ except (ValueError, KeyError, OSError) as error:
     st.error(f'Could not read the database: {error}')
     st.stop()
 
-countries = ['Russia', 'USA', 'France']
+from country_catalog import COUNTRIES
+countries = COUNTRIES
 # Each dimension has its own status. No aggregate accessibility score.
 dimensions = [
     ('Legal', 'legal_status', 'legal_conditions'),
@@ -191,7 +192,7 @@ elif page == 'Context Switch':
             st.button('Explore available routes', on_click=go_to_path, args=(None, country))
         st.stop()
     st.caption('The profiles below are predefined research cases, not personalized legal assessments.')
-    selected_countries = st.multiselect('Compare countries', countries, default=countries)
+    selected_countries = st.multiselect('Compare countries', countries, default=countries[:3])
     status_icons = {'Available': '*', 'Conditional': '~', 'Restricted': 'X', 'Unknown': '?', 'N/A': '-'}
     if selected_countries:
         summary = []
