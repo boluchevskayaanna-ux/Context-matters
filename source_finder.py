@@ -30,11 +30,11 @@ IDS = {
 }
 # Official starting portals; individual pages and current eligibility not independently rechecked in this update.
 PORTALS = {
- 'Russia': {'work':('Работа России','https://trudvsem.ru/'),'business':('ФНС','https://www.nalog.gov.ru/'),'study':('Минобрнауки','https://minobrnauki.gov.ru/'),'volunteer':('Добро.рф','https://dobro.ru/'),'budget':('Финансовая культура Банка России','https://fincult.info/'),'housing':('Госуслуги','https://www.gosuslugi.ru/'),'internship':('Роструд','https://rostrud.gov.ru/'),'studentwork':('Роструд','https://rostrud.gov.ru/')},
+ 'Russia': {'work':('Ð Ð°Ð±Ð¾ÑÐ° Ð Ð¾ÑÑÐ¸Ð¸','https://trudvsem.ru/'),'business':('Ð¤ÐÐ¡','https://www.nalog.gov.ru/'),'study':('ÐÐ¸Ð½Ð¾Ð±ÑÐ½Ð°ÑÐºÐ¸','https://minobrnauki.gov.ru/'),'volunteer':('ÐÐ¾Ð±ÑÐ¾.ÑÑ','https://dobro.ru/'),'budget':('Ð¤Ð¸Ð½Ð°Ð½ÑÐ¾Ð²Ð°Ñ ÐºÑÐ»ÑÑÑÑÐ° ÐÐ°Ð½ÐºÐ° Ð Ð¾ÑÑÐ¸Ð¸','https://fincult.info/'),'housing':('ÐÐ¾ÑÑÑÐ»ÑÐ³Ð¸','https://www.gosuslugi.ru/'),'internship':('Ð Ð¾ÑÑÑÑÐ´','https://rostrud.gov.ru/'),'studentwork':('Ð Ð¾ÑÑÑÑÐ´','https://rostrud.gov.ru/')},
  'USA': {'work':('CareerOneStop','https://www.careeronestop.org/'),'business':('SBA','https://www.sba.gov/'),'study':('EducationUSA','https://educationusa.state.gov/'),'volunteer':('AmeriCorps','https://americorps.gov/'),'budget':('CFPB','https://www.consumerfinance.gov/consumer-tools/'),'housing':('HUD','https://www.hud.gov/'),'internship':('Department of Labor','https://www.dol.gov/'),'studentwork':('Study in the States','https://studyinthestates.dhs.gov/')},
- 'France': {'work':('France Travail','https://www.francetravail.fr/'),'business':('Service Public Entreprendre','https://entreprendre.service-public.gouv.fr/'),'study':('Campus France','https://www.campusfrance.org/'),'volunteer':('JeVeuxAider','https://www.jeveuxaider.gouv.fr/'),'budget':('Mes questions d’argent','https://www.mesquestionsdargent.fr/'),'housing':('ANIL','https://www.anil.org/'),'internship':('Service Public','https://www.service-public.gouv.fr/'),'studentwork':('Service Public','https://www.service-public.gouv.fr/')},
+ 'France': {'work':('France Travail','https://www.francetravail.fr/'),'business':('Service Public Entreprendre','https://entreprendre.service-public.gouv.fr/'),'study':('Campus France','https://www.campusfrance.org/'),'volunteer':('JeVeuxAider','https://www.jeveuxaider.gouv.fr/'),'budget':('Mes questions dâargent','https://www.mesquestionsdargent.fr/'),'housing':('ANIL','https://www.anil.org/'),'internship':('Service Public','https://www.service-public.gouv.fr/'),'studentwork':('Service Public','https://www.service-public.gouv.fr/')},
 }
-LOCAL = {'Russia':{'work':'трудоустройство требования возраст','business':'регистрация бизнеса налоги возраст','study':'поступление стипендии условия','volunteer':'волонтёрство возраст регистрация','housing':'аренда жилья условия возраст','budget':'личный бюджет финансовая грамотность','internship':'стажировка оплата трудовой договор','studentwork':'работа иностранных студентов разрешение','skills':'бесплатные курсы программирования'},'France':{'work':'emploi conditions âge','business':'création entreprise conditions âge','study':'admission bourses conditions','volunteer':'bénévolat conditions âge','housing':'location logement conditions âge','budget':'budget personnel dépenses','internship':'stage convention gratification','studentwork':'travail étudiant étranger autorisation','skills':'cours programmation gratuits'}}
+LOCAL = {'Russia':{'work':'ÑÑÑÐ´Ð¾ÑÑÑÑÐ¾Ð¹ÑÑÐ²Ð¾ ÑÑÐµÐ±Ð¾Ð²Ð°Ð½Ð¸Ñ Ð²Ð¾Ð·ÑÐ°ÑÑ','business':'ÑÐµÐ³Ð¸ÑÑÑÐ°ÑÐ¸Ñ Ð±Ð¸Ð·Ð½ÐµÑÐ° Ð½Ð°Ð»Ð¾Ð³Ð¸ Ð²Ð¾Ð·ÑÐ°ÑÑ','study':'Ð¿Ð¾ÑÑÑÐ¿Ð»ÐµÐ½Ð¸Ðµ ÑÑÐ¸Ð¿ÐµÐ½Ð´Ð¸Ð¸ ÑÑÐ»Ð¾Ð²Ð¸Ñ','volunteer':'Ð²Ð¾Ð»Ð¾Ð½ÑÑÑÑÑÐ²Ð¾ Ð²Ð¾Ð·ÑÐ°ÑÑ ÑÐµÐ³Ð¸ÑÑÑÐ°ÑÐ¸Ñ','housing':'Ð°ÑÐµÐ½Ð´Ð° Ð¶Ð¸Ð»ÑÑ ÑÑÐ»Ð¾Ð²Ð¸Ñ Ð²Ð¾Ð·ÑÐ°ÑÑ','budget':'Ð»Ð¸ÑÐ½ÑÐ¹ Ð±ÑÐ´Ð¶ÐµÑ ÑÐ¸Ð½Ð°Ð½ÑÐ¾Ð²Ð°Ñ Ð³ÑÐ°Ð¼Ð¾ÑÐ½Ð¾ÑÑÑ','internship':'ÑÑÐ°Ð¶Ð¸ÑÐ¾Ð²ÐºÐ° Ð¾Ð¿Ð»Ð°ÑÐ° ÑÑÑÐ´Ð¾Ð²Ð¾Ð¹ Ð´Ð¾Ð³Ð¾Ð²Ð¾Ñ','studentwork':'ÑÐ°Ð±Ð¾ÑÐ° Ð¸Ð½Ð¾ÑÑÑÐ°Ð½Ð½ÑÑ ÑÑÑÐ´ÐµÐ½ÑÐ¾Ð² ÑÐ°Ð·ÑÐµÑÐµÐ½Ð¸Ðµ','skills':'Ð±ÐµÑÐ¿Ð»Ð°ÑÐ½ÑÐµ ÐºÑÑÑÑ Ð¿ÑÐ¾Ð³ÑÐ°Ð¼Ð¼Ð¸ÑÐ¾Ð²Ð°Ð½Ð¸Ñ'},'France':{'work':'emploi conditions Ã¢ge','business':'crÃ©ation entreprise conditions Ã¢ge','study':'admission bourses conditions','volunteer':'bÃ©nÃ©volat conditions Ã¢ge','housing':'location logement conditions Ã¢ge','budget':'budget personnel dÃ©penses','internship':'stage convention gratification','studentwork':'travail Ã©tudiant Ã©tranger autorisation','skills':'cours programmation gratuits'}}
 
 def find_guidance(country, advice_id, sources, age=None, region='', residency=''):
     topic, detail = TOPICS[advice_id]
@@ -60,10 +60,10 @@ def show_guidance(st, country, advice_id, sources, age=None, region='', residenc
     for row in rows:
         url = row.get('url','')
         if url.startswith(('https://','http://')):
-            st.markdown(f"[{row['title']}]({url}) — {row['institution']} ({row['country']})")
+            st.markdown(f"[{row['title']}]({url}) â {row['institution']} ({row['country']})")
             st.caption(row.get('verification_status','Verification pending'))
     if portal:
-        st.markdown(f'[{portal[0]}]({portal[1]}) — starting portal; specific current requirements not checked here.')
+        st.markdown(f'[{portal[0]}]({portal[1]}) â starting portal; specific current requirements not checked here.')
     st.markdown('**Search suggestions**')
     for query in queries:
         st.code(query, language=None)
