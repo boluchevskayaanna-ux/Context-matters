@@ -56,7 +56,7 @@ def open_path(st):
     st.session_state['route_goal']='Learn a skill and build experience'
     st.session_state['page']='Your Path'
 
-def show_path(st, paths, countries, show_sources):
+def show_path(st, paths, countries, show_sources, opportunities=None):
     goals=list(GOALS)
     goal=st.session_state.pop('route_goal',None)
     if goal in goals: st.session_state['path_goal']=goal
@@ -81,6 +81,18 @@ def show_path(st, paths, countries, show_sources):
     for i,step in enumerate(steps,1): st.write(f'{i}. {step}')
     st.subheader('Where to look')
     for title,url in links: st.markdown(f'[{title}]({url})')
+    if opportunities is not None:
+        types = {'job': ['Employment portal', 'Vocational training portal', 'Vocational training'], 'study': ['Study', 'Scholarship', 'Foundation programme', 'Vocational training'], 'volunteer': ['Volunteering'], 'intern': ['Internship', 'Internship resource'], 'skill': []}
+        matches = opportunities[(opportunities['country'] == country) & opportunities['type'].isin(types[GOALS[goal]])]
+        if not matches.empty:
+            st.subheader('Research catalogue')
+            for _, item in matches.iterrows():
+                with st.expander(item['name']):
+                    st.write(item['type'] + ' — ' + item['eligibility'])
+                    st.caption(item['status'])
+                    if item['url'].startswith('https://'):
+                        st.link_button('Official page', item['url'])
+                    show_sources(item['source_ids'])
     st.caption('Curated starting points; current availability, prices and eligibility have not been independently checked.')
     terms={'job':('подработка школьникам','student part-time jobs','emploi étudiant mineur'),'study':('бюджетные места стипендии','college scholarships tuition','bourses études frais inscription'),'skill':('бесплатные курсы','free introductory courses','cours gratuits initiation'),'volunteer':('волонтёрство','youth volunteering','bénévolat jeunes'),'intern':('стажировка учащимся','student internships','stage étudiant')}
     from urllib.parse import quote_plus
