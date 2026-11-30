@@ -28,7 +28,7 @@ EXTRA = [
 ('A scholarship covers tuition but not rent. What should you compare?', 'Total attendance costs and available support', 'Tuition alone', 'Living costs can change affordability.', 'education'),
 ('Two universities advertise different annual fees. One excludes mandatory charges.', 'Compare all mandatory charges', 'Compare headline fees only', 'Comparable totals require the same cost categories.', 'education'),
 ('A course advertises a certificate. You need it for an application.', 'Check whether the receiving institution accepts it', 'Assume every certificate is accepted', 'Recognition depends on the receiving institution.', 'education'),
-('An application page has last year’s deadline.', 'Find the current admission cycle or ask admissions', 'Use last year’s date as confirmed', 'Deadlines can change between cycles.', 'education'),
+('An application page has last yearâs deadline.', 'Find the current admission cycle or ask admissions', 'Use last yearâs date as confirmed', 'Deadlines can change between cycles.', 'education'),
 ('A scholarship is described as fully funded in a video.', 'Read the award terms and eligibility', 'Assume every expense is covered', 'Funding descriptions may omit exclusions.', 'education'),
 ('A job advert asks for an upfront fee to guarantee employment.', 'Do not pay; verify the employer with a trusted adult', 'Pay immediately to secure the offer', 'Upfront fees and guarantees are warning signs.', 'work'),
 ('A friend says a work rule applies everywhere in a country.', 'Check national and regional rules', 'Assume every region is identical', 'Jurisdiction can affect applicable requirements.', 'work'),
@@ -43,10 +43,10 @@ EXTRA = [
 ('A popular video cites no source for a legal claim.', 'Find the current official rule', 'Treat popularity as evidence', 'Popularity does not establish accuracy.', 'research'),
 ('An official page and a blog disagree.', 'Check dates, scope and the current official rule', 'Choose the more appealing answer', 'Scope and currency matter when sources conflict.', 'research'),
 ('A statistic compares average wages across countries.', 'Check definitions, dates and units', 'Assume the averages measure the same thing', 'Different definitions can invalidate comparisons.', 'research'),
-('A recommendation is based on one person’s success.', 'Treat it as an example and check broader evidence', 'Assume it works for everyone', 'One experience cannot establish universal applicability.', 'research'),
+('A recommendation is based on one personâs success.', 'Treat it as an example and check broader evidence', 'Assume it works for everyone', 'One experience cannot establish universal applicability.', 'research'),
 ('A volunteer opportunity has unclear age requirements.', 'Ask the organizer and a trusted adult about eligibility and supervision', 'Assume anyone can participate', 'Age and supervision requirements vary by program.', 'research'),
 ]
-LINKS = {'education': ('EducationUSA', 'https://educationusa.state.gov/'), 'work': ('ILO — labour information', 'https://www.ilo.org/'), 'budget': ('OECD — financial education', 'https://www.oecd.org/financial/education/'), 'research': ('UNESCO — media and information literacy', 'https://www.unesco.org/en/media-information-literacy')}
+LINKS = {'education': ('EducationUSA', 'https://educationusa.state.gov/'), 'work': ('ILO â labour information', 'https://www.ilo.org/'), 'budget': ('OECD â financial education', 'https://www.oecd.org/financial/education/'), 'research': ('UNESCO â media and information literacy', 'https://www.unesco.org/en/media-information-literacy')}
 
 def scores(groups, answers):
     return {name: sum(answers[name])/len(items) for name, items in groups.items()}
@@ -69,7 +69,7 @@ def assessment(st, groups, mode):
         st.warning('Please answer every question before viewing results.')
         return
     values = scores(groups, {k:[options.index(v) for v in a] for k,a in answers.items()})
-    st.caption('Each response is worth 0–3 points. Each area is the mean of its responses. This is a reflection exercise, not a validated assessment.')
+    st.caption('Each response is worth 0â3 points. Each area is the mean of its responses. This is a reflection exercise, not a validated assessment.')
     for name,value in sorted(values.items(), key=lambda x:x[1], reverse=interest):
         st.write(name, f'{value:.2f} / 3')
         st.progress(value/3)
@@ -97,7 +97,7 @@ def question_bank(scenarios):
 
 def challenge(st, scenarios, show_sources):
     bank=question_bank(scenarios)
-    country=st.selectbox('Context', ['All countries','Russia','USA','France'])
+    country=st.selectbox('Context', ['All countries'] + __import__('country_catalog').COUNTRIES)
     pool=[q for q in bank if country=='All countries' or q['country'] in ('All',country)]
     count=st.slider('Number of questions', 5, min(30,len(pool)), min(10,len(pool)))
     config=(country,count)
@@ -128,7 +128,7 @@ def challenge(st, scenarios, show_sources):
     if results is not None:
         st.metric('Correct answers', f"{sum(a==q['correct'] for a,q in zip(results,questions))} / {len(questions)}")
         for i,(a,q) in enumerate(zip(results,questions)):
-            with st.expander(f"{i+1}. {'Correct' if a==q['correct'] else 'Review'} — {q['question']}"):
+            with st.expander(f"{i+1}. {'Correct' if a==q['correct'] else 'Review'} â {q['question']}"):
                 st.write('Your answer: '+a)
                 st.write('Recommended answer: '+q['correct'])
                 st.write(q['feedback'] if a==q['correct'] else q['wrong'])
@@ -138,7 +138,7 @@ def challenge(st, scenarios, show_sources):
                     show_sources(q['sources'])
                 elif q['topic']:
                     label,url=LINKS[q['topic']]
-                    st.caption('Further reading — general topic resource, not direct evidence for this exercise.')
+                    st.caption('Further reading â general topic resource, not direct evidence for this exercise.')
                     st.markdown(f'[{label}]({url})')
                 else:
                     st.caption('Original planning exercise; no external source required.')
