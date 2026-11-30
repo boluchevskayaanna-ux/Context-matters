@@ -33,6 +33,9 @@ try:
     contexts = sheets['Contexts']
     sources = sheets['Sources']
     scenarios = sheets['Scenarios']
+    for frame in sheets.values():
+        if 'country' in frame.columns:
+            frame['country'] = frame['country'].replace({'UK': 'United Kingdom'})
 except (ValueError, KeyError, OSError) as error:
     st.error(f'Could not read the database: {error}')
     st.stop()
@@ -135,6 +138,8 @@ elif page == 'Context Switch':
     st.header('Same advice. Different context.')
     with st.expander('Rule-based research tools'):
         research_tools()
+        from country_evidence import show_country_evidence
+        show_country_evidence(st, sheets, show_sources)
     st.write('Explore how the same online advice changes across countries, rules and life circumstances.')
     a, b, c = st.columns(3)
     a.metric('Advice cases', len(advice))
@@ -161,7 +166,7 @@ elif page == 'Context Switch':
     case = contexts[contexts['advice_id'] == selected]
     mode = st.radio('Mode', ['Compare countries', 'My context'], horizontal=True)
     if mode == 'My context':
-        st.caption('For A003 and A004, country means country of origin, not destination.')
+        st.caption('For study advice, check whether the reference profile describes origin or destination; German and UK study profiles describe destinations.')
         country = st.selectbox('Your country', countries, key='my_country')
         age = st.number_input('Your age', min_value=13, max_value=100, value=17, step=1)
         residency = st.selectbox('Your status', ['Citizen', 'International student', 'Other or unsure'])
@@ -253,6 +258,11 @@ elif page == 'Advice Explorer':
             st.caption(row['category'] + ' / ' + row['platform'])
             st.write(row['applicability_notes'])
             st.caption(row['verification_status'])
+            for _, profile in contexts[contexts['advice_id'] == row['advice_id']].iterrows():
+                st.markdown('**' + profile['country'] + ' â ' + profile['age_group'] + '**')
+                st.write(profile['legal_conditions'])
+                st.write(profile['alternative'])
+                show_sources(profile['source_ids'])
             if row['post_url'].startswith('https://'):
                 st.link_button('Original publication', row['post_url'])
 
@@ -261,11 +271,11 @@ elif page == 'Your Path':
     st.header('Your goal. Your next steps.')
     from path_lab import show_path
     paths = pd.read_csv('pathways.csv', dtype=str, keep_default_na=False)
-    show_path(st, paths, countries, show_sources)
+    show_path(st, paths, countries, show_sources, sheets.get('Opportunities'))
 
 elif page == 'Interactive Scenarios':
     from decision_lab import show_decision_lab
-    show_decision_lab(st, scenarios, show_sources)
+    show_decision_lab(st, scenarios, show_sources, sheets.get('Challenge Questions'))
 
 elif page == 'Affordability Calculator':
     st.header('The cost of independence.')
