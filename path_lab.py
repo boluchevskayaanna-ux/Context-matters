@@ -15,6 +15,11 @@ RESOURCES = {
  'study': [('Parcoursup','https://www.parcoursup.gouv.fr/'),('CROUS','https://www.etudiant.gouv.fr/'),('Université Paris 1','https://www.pantheonsorbonne.fr/'),('Université de Strasbourg','https://www.unistra.fr/')],
  'volunteer': [('JeVeuxAider','https://www.jeveuxaider.gouv.fr/'),('Service Civique','https://www.service-civique.gouv.fr/')],
  'intern': [('1jeune1solution','https://www.1jeune1solution.gouv.fr/'),('Service Public — stages','https://www.service-public.fr/particuliers/vosdroits/F16734')]}}
+from country_catalog import CATALOG, TOPIC_KEYS, TERMS
+for country, entries in CATALOG.items():
+    topics = dict(zip(TOPIC_KEYS, entries))
+    RESOURCES[country] = {goal: [topics[topic]] for goal, topic in [('job','work'),('study','study'),('volunteer','volunteer'),('intern','internship')]}
+
 SKILLS = {
  'Economics and data': ('Build a chart from public economic data and explain its limitations.', 'World Bank Open Data','https://data.worldbank.org/'),
  'Technology': ('Build a small website or database and document your work.', 'CS50 SQL','https://cs50.harvard.edu/sql/'),
@@ -79,7 +84,14 @@ def show_path(st, paths, countries, show_sources):
     st.caption('Curated starting points; current availability, prices and eligibility have not been independently checked.')
     terms={'job':('подработка школьникам','student part-time jobs','emploi étudiant mineur'),'study':('бюджетные места стипендии','college scholarships tuition','bourses études frais inscription'),'skill':('бесплатные курсы','free introductory courses','cours gratuits initiation'),'volunteer':('волонтёрство','youth volunteering','bénévolat jeunes'),'intern':('стажировка учащимся','student internships','stage étudiant')}
     from urllib.parse import quote_plus
-    query=terms[GOALS[goal]][countries.index(country)]+' '+(region or country)+' '+str(age)
+    kind=GOALS[goal]
+    if country in countries[:3]:
+        term=terms[kind][countries.index(country)]
+    elif country in TERMS and kind != 'skill':
+        term=TERMS[country][TOPIC_KEYS.index({'job':'work','study':'study','volunteer':'volunteer','intern':'internship'}[kind])]
+    else:
+        term=terms[kind][1]
+    query=term+' '+(region or country)+' '+str(age)
     st.code(query,language=None)
     st.markdown('[Search the web](https://www.google.com/search?q='+quote_plus(query)+')')
     old=paths[(paths['goal']==goal)&(paths['country']==country)]
