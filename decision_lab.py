@@ -87,16 +87,23 @@ def assessment(st, groups, mode):
     else:
         st.caption('These results do not determine whether you should live independently. Age, local rules, resources and trusted support matter.')
 
-def question_bank(scenarios):
+def question_bank(scenarios, extra_questions=None):
     bank=[]
     for _,r in scenarios.iterrows():
         bank.append(dict(id=r['scenario_id'], country=r['country'], question=r['situation'], options=[r['option_a'],r['option_b']], correct=r['option_b'], feedback=r['feedback_b'], wrong=r['feedback_a'], sources=r['source_ids'], topic=''))
     for i,(q,a,b,f,t) in enumerate(EXTRA):
         bank.append(dict(id='L'+str(i),country='All',question=q,options=[a,b],correct=a,feedback=f,wrong=f,sources='',topic=t))
+    if extra_questions is not None:
+        for _, r in extra_questions.iterrows():
+            options = [r['option_a'], r['option_b'], r['option_c']]
+            if r['correct'] not in ('A', 'B', 'C'):
+                continue
+            explanation = r['explanation'] + ' | Evidence status: ' + r['status']
+            bank.append(dict(id=r['question_id'], country=r['country'].replace('UK', 'United Kingdom'), question=r['question'], options=options, correct=options['ABC'.index(r['correct'])], feedback=explanation, wrong=explanation, sources=r['source_ids'], topic=''))
     return bank
 
-def challenge(st, scenarios, show_sources):
-    bank=question_bank(scenarios)
+def challenge(st, scenarios, show_sources, extra_questions=None):
+    bank=question_bank(scenarios, extra_questions)
     country=st.selectbox('Context', ['All countries'] + __import__('country_catalog').COUNTRIES)
     pool=[q for q in bank if country=='All countries' or q['country'] in ('All',country)]
     count=st.slider('Number of questions', 5, min(30,len(pool)), min(10,len(pool)))
@@ -143,12 +150,12 @@ def challenge(st, scenarios, show_sources):
                 else:
                     st.caption('Original planning exercise; no external source required.')
 
-def show_decision_lab(st, scenarios, show_sources):
+def show_decision_lab(st, scenarios, show_sources, extra_questions=None):
     st.markdown('<div class="section-note">04 / DECISION LAB</div>',unsafe_allow_html=True)
     st.header('What would you do?')
     mode=st.radio('Choose a tool',['Independence Readiness','Future Direction','Context Challenge'],horizontal=True)
     if mode=='Context Challenge':
         st.caption('Practice evaluating advice. Existing legal cases are research examples; verify current rules before acting.')
-        challenge(st,scenarios,show_sources)
+        challenge(st,scenarios,show_sources,extra_questions)
     else:
         assessment(st, INTERESTS if mode=='Future Direction' else READINESS,mode)
