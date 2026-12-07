@@ -90,11 +90,17 @@ def assessment(st, groups, mode):
 def question_bank(scenarios, extra_questions=None):
     bank=[]
     for _,r in scenarios.iterrows():
+        # Historical scenario answers are not independently verified.
+        if r['source_ids']:
+            continue
         bank.append(dict(id=r['scenario_id'], country=r['country'], question=r['situation'], options=[r['option_a'],r['option_b']], correct=r['option_b'], feedback=r['feedback_b'], wrong=r['feedback_a'], sources=r['source_ids'], topic=''))
     for i,(q,a,b,f,t) in enumerate(EXTRA):
         bank.append(dict(id='L'+str(i),country='All',question=q,options=[a,b],correct=a,feedback=f,wrong=f,sources='',topic=t))
     if extra_questions is not None:
         for _, r in extra_questions.iterrows():
+            # Do not score unverified country-specific claims as facts.
+            if not r['status'].startswith('Verified â'):
+                continue
             options = [r['option_a'], r['option_b'], r['option_c']]
             if r['correct'] not in ('A', 'B', 'C'):
                 continue
