@@ -83,9 +83,11 @@ def show_path(st, paths, countries, show_sources, opportunities=None):
     for title,url in links: st.markdown(f'[{title}]({url})')
     if opportunities is not None:
         types = {'job': ['Employment portal', 'Vocational training portal', 'Vocational training'], 'study': ['Study', 'Scholarship', 'Foundation programme', 'Vocational training'], 'volunteer': ['Volunteering'], 'intern': ['Internship', 'Internship resource'], 'skill': []}
-        matches = opportunities[(opportunities['country'] == country) & opportunities['type'].isin(types[GOALS[goal]])]
+        matches = opportunities[opportunities['country'] == country]
+        # Show all research leads; catalogue categories are heterogeneous.
         if not matches.empty:
-            st.subheader('Research catalogue')
+            st.subheader('Research catalogue — all topics')
+            st.caption('Not filtered for individual eligibility; verify each lead.')
             for _, item in matches.iterrows():
                 with st.expander(item['name']):
                     st.write(item['type'] + ' — ' + item['eligibility'])
