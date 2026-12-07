@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 from research_tools import research_tools
 from source_finder import show_guidance
+from evidence_status import load_sheets, source_ids, country_name
 
 st.set_page_config(page_title='Context Matters', layout='wide')
 # Keep the visual design in a separate CSS file.
@@ -28,7 +29,7 @@ if database is None:
     st.stop()
 
 try:
-    sheets = pd.read_excel(database, sheet_name=None, dtype=str, keep_default_na=False)
+    sheets = load_sheets(database)
     advice = sheets['Advice']
     contexts = sheets['Contexts']
     sources = sheets['Sources']
@@ -52,7 +53,7 @@ dimensions = [
 ]
 
 def show_sources(ids):
-    for source_id in ids.split(';'):
+    for source_id in source_ids(ids):
         matches = sources[sources['source_id'] == source_id.strip()]
         for _, source in matches.iterrows():
             st.write(source['source_id'], '-', source['institution'], '-', source['title'])
@@ -84,13 +85,14 @@ def show_related(country, selected, age=None):
         label = advice.loc[advice['advice_id'] == row['advice_id'], 'advice'].iloc[0]
         st.markdown('**' + label + '**')
         st.caption('Reference age: ' + row['age_group'] + ' | ' + row['residency_status'])
+        st.caption('Unverified research note â not an eligibility determination.')
         st.write(row['legal_conditions'])
         show_sources(row['source_ids'])
 
 
 def show_dimensions(row, personal=False):
     for title, status, description in dimensions:
-        value = display_status(row.get(status, ''))
+        value = 'Needs verification' if title in ('Legal', 'Administrative') else display_status(row.get(status, ''))
         prefix = 'Reference: ' if personal else ''
         with st.expander(title + ': ' + prefix + value, expanded=personal):
             st.write(row.get(description, '') or 'No dimension-specific finding recorded.')
@@ -186,7 +188,7 @@ elif page == 'Context Switch':
             st.write('Reference alternative: ' + row['alternative'])
             with st.expander('Evidence and verification', expanded=True):
                 show_sources(row['source_ids'])
-                st.caption('Record date: ' + row['checked_date'])
+                st.caption('Historical record date (not a current verification date): ' + row['checked_date'])
             with st.expander('Related research leads'):
                 show_related(country, selected, age)
         show_guidance(st, country, selected, sources, age, region, residency)
@@ -207,7 +209,7 @@ elif page == 'Context Switch':
                 match = case[case['country'] == country]
                 value = 'No direct profile'
                 if not match.empty:
-                    value = display_status(match.iloc[0].get(status, ''))
+                    value = 'Needs verification' if title in ('Legal', 'Administrative') else display_status(match.iloc[0].get(status, ''))
                 item[country] = value
             summary.append(item)
         st.subheader('At a glance')
@@ -244,7 +246,7 @@ elif page == 'Context Switch':
             st.caption('These are general planning prompts, not a guarantee of eligibility or success.')
             with st.expander('Evidence and verification'):
                 show_sources(row['source_ids'])
-                st.caption('Record date: ' + row['checked_date'])
+                st.caption('Historical record date (not a current verification date): ' + row['checked_date'])
 
 elif page == 'Advice Explorer':
     st.markdown('<div class="section-note">02 / THE ADVICE ARCHIVE</div>', unsafe_allow_html=True)
@@ -260,6 +262,7 @@ elif page == 'Advice Explorer':
             st.caption(row['verification_status'])
             for _, profile in contexts[contexts['advice_id'] == row['advice_id']].iterrows():
                 st.markdown('**' + profile['country'] + ' â ' + profile['age_group'] + '**')
+                st.caption('Unverified research note â not an eligibility determination.')
                 st.write(profile['legal_conditions'])
                 st.write(profile['alternative'])
                 show_sources(profile['source_ids'])
